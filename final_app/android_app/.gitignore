@@ -1,0 +1,22 @@
+# Dependencies
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+# Build outputs
+build/
+*.iml
+.idea/
+.vscode/
+
+# Android local config
+android/local.properties
+android/.gradle/
+android/.kotlin/
+android/captures/
+android/key.properties
+**/*.keystore
+**/*.jks

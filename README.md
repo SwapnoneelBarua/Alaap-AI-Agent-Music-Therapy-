@@ -13,6 +13,9 @@ MUSIC_Therapy_App/
 ├── src/
 │   ├── app/                       # Next.js App Router shell
 │   └── components/MoodCheckIn.tsx # Step 1 valence/arousal check-in
+├── android_app/                   # Flutter Android client
+│   ├── android/                   # Android Gradle project
+│   └── lib/                       # mood check-in, chat, Jamendo player, evaluation
 ├── package.json
 └── requirements.txt
 ```
@@ -27,6 +30,20 @@ MUSIC_Therapy_App/
 6. In a terminal with the Python environment active, run `python -m backend.app.rag.ingest` to create the local Chroma index. The first run downloads the local sentence-transformer model. The app can still chat before indexing, but it won't have retrieved document context.
 
 The interface runs at `http://localhost:3000`; FastAPI docs are at `http://localhost:8000/docs`.
+
+## Android app (Flutter)
+
+The Flutter client lives in `android_app/` and uses the same FastAPI endpoints as the web app. Install Flutter and the Flutter/Dart VS Code extensions, then open `android_app/` in VS Code or run these commands from that folder:
+
+```powershell
+flutter pub get
+flutter devices
+flutter run --dart-define=ALAAP_API_BASE_URL=http://10.0.2.2:8000
+```
+
+`10.0.2.2` lets an Android emulator reach FastAPI running on the host computer. Start the backend from the project root in another terminal with `uvicorn backend.app.main:app --reload --port 8000`. For a physical Android phone, run FastAPI with `--host 0.0.0.0`, keep the phone and computer on the same network, and replace `10.0.2.2` with the computer's LAN IP address. A debug APK can be built with `flutter build apk --debug --dart-define=ALAAP_API_BASE_URL=http://10.0.2.2:8000`.
+
+The Android client includes the same valence/arousal mood check-in, emotion choices, goal and intervention controls, conversation with safety messaging, Jamendo previews and license links, and post-session mood delta. Local development uses HTTP to connect to the local API; configure HTTPS before distributing the app beyond development.
 
 ## Part 1 capabilities
 

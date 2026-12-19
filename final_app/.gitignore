@@ -1,0 +1,9 @@
+# Secrets and local environment (also ignored inside backend/ and android_app/)
+.env
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+.venv/
+.pytest_cache/
+backend/data/chroma/
